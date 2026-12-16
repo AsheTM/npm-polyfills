@@ -1,0 +1,77 @@
+{
+  "name": "@ashetm/polyfills",
+  "version": "0.0.0",
+  "description": "Small, dependency-free, opt-in polyfills for modern JavaScript (Promise.withResolvers, Object.groupBy, Map.groupBy, ...). One entry point per feature, patched only when the native one is missing.",
+  "contributors": [
+    {
+      "email": "contact@ashetm.com",
+      "name": "DAWOUD Haitham",
+      "url": "http://ashetm.com"
+    }
+  ],
+  "author": {
+    "email": "contact@ashetm.com",
+    "name": "DAWOUD Haitham",
+    "url": "http://ashetm.com"
+  },
+  "keywords": [
+    "es2024",
+    "group-by",
+    "js",
+    "map-group-by",
+    "object-group-by",
+    "polyfill",
+    "polyfills",
+    "promise-with-resolvers",
+    "shim",
+    "ts"
+  ],
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AsheTM/npm-polyfills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AsheTM/npm-polyfills/issues"
+  },
+  "homepage": "https://github.com/AsheTM/npm-polyfills#readme",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/*.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/build-cjs.mjs",
+    "test": "node --test \"src/**/*.spec.ts\"",
+    "test:dist": "npm run build && node scripts/test-dist.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:compat": "npm run build && sh compat/run.sh",
+    "prepublishOnly": "npm run typecheck && npm test && npm run test:dist"
+  },
+  "peerDependencies": {
+    "typescript": ">=3.7"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
