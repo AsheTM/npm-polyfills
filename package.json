@@ -38,6 +38,16 @@
   "homepage": "https://github.com/AsheTM/npm-polyfills#readme",
   "type": "module",
   "exports": {
+    "./promise-with-resolvers": {
+      "import": {
+        "types": "./dist/promise-with-resolvers.d.ts",
+        "default": "./dist/promise-with-resolvers.js"
+      },
+      "require": {
+        "types": "./dist/promise-with-resolvers.d.cts",
+        "default": "./dist/promise-with-resolvers.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -50,7 +60,10 @@
   "files": [
     "dist"
   ],
-  "sideEffects": [],
+  "sideEffects": [
+    "./dist/promise-with-resolvers.js",
+    "./dist/promise-with-resolvers.cjs"
+  ],
   "publishConfig": {
     "access": "public"
   },
