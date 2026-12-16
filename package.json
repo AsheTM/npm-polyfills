@@ -38,6 +38,16 @@
   "homepage": "https://github.com/AsheTM/npm-polyfills#readme",
   "type": "module",
   "exports": {
+    "./object-group-by": {
+      "import": {
+        "types": "./dist/object-group-by.d.ts",
+        "default": "./dist/object-group-by.js"
+      },
+      "require": {
+        "types": "./dist/object-group-by.d.cts",
+        "default": "./dist/object-group-by.cjs"
+      }
+    },
     "./promise-with-resolvers": {
       "import": {
         "types": "./dist/promise-with-resolvers.d.ts",
@@ -61,6 +71,8 @@
     "dist"
   ],
   "sideEffects": [
+    "./dist/object-group-by.js",
+    "./dist/object-group-by.cjs",
     "./dist/promise-with-resolvers.js",
     "./dist/promise-with-resolvers.cjs"
   ],
