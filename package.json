@@ -1,6 +1,6 @@
 {
   "name": "@ashetm/polyfills",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Small, dependency-free, opt-in polyfills for modern JavaScript (Promise.withResolvers, Object.groupBy, Map.groupBy, ...). One entry point per feature, patched only when the native one is missing.",
   "contributors": [
     {
