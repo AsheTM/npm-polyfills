@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es2015",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["es2015"],
+    "types": [],
+    "strict": true,
+    "noEmit": true
+  },
+  "files": ["index.ts"]
+}
