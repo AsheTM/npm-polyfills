@@ -18,7 +18,13 @@ jobs:
     name: Typecheck, test, build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      # actions/checkout only makes SHA-1 repositories; this one is SHA-256
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -40,7 +46,13 @@ jobs:
       matrix:
         node: [18, 20, 22]
     steps:
-      - uses: actions/checkout@v5
+      # actions/checkout only makes SHA-1 repositories; this one is SHA-256
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - uses: actions/download-artifact@v4
         with:
           name: dist
@@ -54,7 +66,13 @@ jobs:
     name: Compat (TypeScript 3.7 – latest)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      # actions/checkout only makes SHA-1 repositories; this one is SHA-256
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
